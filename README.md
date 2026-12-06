@@ -59,7 +59,7 @@ kpackagetool6 -t Plasma/Applet -r io.maciek.plasma.upsmonitor
 
 - latest release: <https://github.com/maku2903/plasma-ups-monitor/releases>
 - stable direct zip: <https://github.com/maku2903/plasma-ups-monitor/releases/latest/download/plasma-ups-monitor-latest.zip>
-- packaged plasmoid zip: `dist/plasma-ups-monitor-0.2.0.zip`
+- packaged plasmoid zip: `dist/plasma-ups-monitor-0.2.1.zip`
 
 ## Development
 
