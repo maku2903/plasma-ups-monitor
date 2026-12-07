@@ -9,9 +9,14 @@ import "UpsIncidentHistory.js" as UpsIncidentHistory
 PlasmoidItem {
     id: root
 
+    WidgetLanguage {
+        id: labels
+        selection: Plasmoid.configuration.uiLanguage || "system"
+    }
+
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
     Plasmoid.icon: iconName
-    Plasmoid.title: info.ok && info.model ? info.model : i18n("UPS Monitor")
+    Plasmoid.title: info.ok && info.model ? info.model : labels.text("UPS Monitor")
 
     implicitWidth: Plasmoid.formFactor === PlasmaCore.Types.Planar ? Kirigami.Units.gridUnit * 24 : 0
     implicitHeight: Plasmoid.formFactor === PlasmaCore.Types.Planar ? Kirigami.Units.gridUnit * 15 : 0
@@ -174,44 +179,44 @@ PlasmoidItem {
     property string voltageText: formatNumber(info.outputVoltage, "V", 0)
     property string runtimeTextValue: formatRuntime(info.runtimeSeconds)
     readonly property string pinnedRuntimeText: info.runtimeSeconds === 0
-        ? i18nc("@info:tooltip zero remaining time", "0 min") : runtimeTextValue
+        ? labels.contextual("@info:tooltip zero remaining time", "0 min") : runtimeTextValue
     property string loadText: formatNumber(info.loadPercent, "%", 0)
-    property string lastPowerLossText: info.ok && info.lastPowerLoss ? info.lastPowerLoss : i18n("Never")
+    property string lastPowerLossText: info.ok && info.lastPowerLoss ? info.lastPowerLoss : labels.text("Never")
     readonly property int lastReadingSeconds: lastSuccessfulReadMs > 0
         ? Math.max(0, Math.floor((currentTimeMs - lastSuccessfulReadMs) / 1000)) : 0
     readonly property string lastReadingAge: lastReadingSeconds < 60
-        ? i18nc("@info elapsed time in seconds", "%1 s", lastReadingSeconds) : formatRuntime(lastReadingSeconds)
-    readonly property string carouselLoadText: i18nc("@info compact UPS load", "%1 load", loadText)
-    readonly property string carouselInputVoltageText: i18nc("@info compact input voltage", "In %1", inputVoltageText)
+        ? labels.contextual("@info elapsed time in seconds", "%1 s", lastReadingSeconds) : formatRuntime(lastReadingSeconds)
+    readonly property string carouselLoadText: labels.contextual("@info compact UPS load", "%1 load", loadText)
+    readonly property string carouselInputVoltageText: labels.contextual("@info compact input voltage", "In %1", inputVoltageText)
     readonly property string carouselOutputVoltageText: info.outputVoltageIsNominal
-        ? i18nc("@info compact nominal output voltage", "Nom. %1", voltageText)
-        : i18nc("@info compact output voltage", "Out %1", voltageText)
-    readonly property string carouselBatteryStatusText: i18nc("@info compact battery status", "Battery: %1", info.batteryStatus ?? "")
-    readonly property string carouselTestResultText: i18nc("@info compact battery self-test result", "Test: %1", info.testResult ?? "")
-    readonly property string carouselLastReadingText: i18nc("@info compact age of last UPS reading", "%1 ago", lastReadingAge)
+        ? labels.contextual("@info compact nominal output voltage", "Nom. %1", voltageText)
+        : labels.contextual("@info compact output voltage", "Out %1", voltageText)
+    readonly property string carouselBatteryStatusText: labels.contextual("@info compact battery status", "Battery: %1", info.batteryStatus ?? "")
+    readonly property string carouselTestResultText: labels.contextual("@info compact battery self-test result", "Test: %1", info.testResult ?? "")
+    readonly property string carouselLastReadingText: labels.contextual("@info compact age of last UPS reading", "%1 ago", lastReadingAge)
     property string statusLine: {
         if (!info.ok) {
-            return i18n("Unavailable")
+            return labels.text("Unavailable")
         }
         if (stateBehaviorEnabled && panelState === UpsState.Low)
-            return i18n("Low battery")
+            return labels.text("Low battery")
         if (stateBehaviorEnabled && (incidentFlags & UpsState.ReplacementEvent))
-            return i18n("Replace battery")
+            return labels.text("Replace battery")
         if (stateBehaviorEnabled && panelState === UpsState.Alarm && !hasAlarm)
-            return i18n("Alarm")
+            return labels.text("Alarm")
         if (hasAlarm) {
             if (info.onBattery) {
-                return i18n("Alarm • On battery")
+                return labels.text("Alarm • On battery")
             }
-            return isCharging ? i18n("Alarm • Charging") : i18n("Alarm")
+            return isCharging ? labels.text("Alarm • Charging") : labels.text("Alarm")
         }
         if (info.onBattery) {
-            return i18n("Running on battery")
+            return labels.text("Running on battery")
         }
         if (isCharging || (stateBehaviorEnabled && panelState === UpsState.Charging)) {
-            return i18n("Online • Charging")
+            return labels.text("Online • Charging")
         }
-        return i18n("Online")
+        return labels.text("Online")
     }
 
     toolTipMainText: Plasmoid.title
@@ -219,7 +224,7 @@ PlasmoidItem {
     toolTipSubText: {
         const config = Plasmoid.configuration
         const lastReading = config.showTooltipLastReading && lastSuccessfulReadMs > 0
-            ? i18nc("@info:tooltip", "Last successful reading: %1 ago", lastReadingAge) : ""
+            ? labels.contextual("@info:tooltip", "Last successful reading: %1 ago", lastReadingAge) : ""
         if (!info.ok) {
             return [config.showTooltipStatus ? lastError : "", lastReading].filter(Boolean).join("\n")
         }
@@ -229,43 +234,43 @@ PlasmoidItem {
             lines.push(statusLine)
         }
         if (config.showTooltipRuntime) {
-            lines.push(i18nc("@info:tooltip", "Estimated runtime: %1", runtimeTextValue))
+            lines.push(labels.contextual("@info:tooltip", "Estimated runtime: %1", runtimeTextValue))
         }
         if (config.showTooltipLastPowerLoss) {
-            lines.push(i18nc("@info:tooltip", "Last power loss: %1", lastPowerLossText))
+            lines.push(labels.contextual("@info:tooltip", "Last power loss: %1", lastPowerLossText))
         }
         if (config.showTooltipAlarm || (stateBehaviorEnabled && config.stateAlarmEmphasis)) {
             if (hasAlarm) {
-                lines.push(i18nc("@info:tooltip", "Alarm: %1", info.alarm))
+                lines.push(labels.contextual("@info:tooltip", "Alarm: %1", info.alarm))
             } else if (stateBehaviorEnabled && (incidentFlags & UpsState.AlarmEvent)) {
-                lines.push(i18n("UPS alarm"))
+                lines.push(labels.text("UPS alarm"))
             }
             if (stateBehaviorEnabled && (incidentFlags & UpsState.ReplacementEvent)) {
-                lines.push(i18n("Battery replacement required"))
+                lines.push(labels.text("Battery replacement required"))
             }
         }
         if (config.showTooltipCharge && Number.isFinite(info.batteryPercent)) {
-            lines.push(i18nc("@info:tooltip", "Battery charge: %1", percentText))
+            lines.push(labels.contextual("@info:tooltip", "Battery charge: %1", percentText))
         }
         if (config.showTooltipPower && Number.isFinite(info.powerWatts)) {
-            lines.push(i18nc("@info:tooltip", "Power: %1", powerText))
+            lines.push(labels.contextual("@info:tooltip", "Power: %1", powerText))
         }
         if (config.showTooltipLoad && Number.isFinite(info.loadPercent)) {
-            lines.push(i18nc("@info:tooltip", "UPS load: %1", loadText))
+            lines.push(labels.contextual("@info:tooltip", "UPS load: %1", loadText))
         }
         if (config.showTooltipInputVoltage && Number.isFinite(info.inputVoltage)) {
-            lines.push(i18nc("@info:tooltip", "Input voltage: %1", inputVoltageText))
+            lines.push(labels.contextual("@info:tooltip", "Input voltage: %1", inputVoltageText))
         }
         if (config.showTooltipOutputVoltage && Number.isFinite(info.outputVoltage)) {
             lines.push(info.outputVoltageIsNominal
-                ? i18nc("@info:tooltip", "Nominal output voltage: %1", voltageText)
-                : i18nc("@info:tooltip", "Output voltage: %1", voltageText))
+                ? labels.contextual("@info:tooltip", "Nominal output voltage: %1", voltageText)
+                : labels.contextual("@info:tooltip", "Output voltage: %1", voltageText))
         }
         if (config.showTooltipBatteryStatus && info.batteryStatus) {
-            lines.push(i18nc("@info:tooltip", "Battery health: %1", info.batteryStatus))
+            lines.push(labels.contextual("@info:tooltip", "Battery health: %1", info.batteryStatus))
         }
         if (config.showTooltipTestResult && info.testResult) {
-            lines.push(i18nc("@info:tooltip", "Last self-test: %1", info.testResult))
+            lines.push(labels.contextual("@info:tooltip", "Last self-test: %1", info.testResult))
         }
         if (lastReading) {
             lines.push(lastReading)
@@ -326,23 +331,23 @@ PlasmoidItem {
 
         const details = []
         if (raised & UpsState.AlarmEvent)
-            details.push(String(info.alarm || "").trim() || i18n("UPS alarm"))
+            details.push(String(info.alarm || "").trim() || labels.text("UPS alarm"))
         if (raised & UpsState.ReplacementEvent)
-            details.push(i18n("Battery replacement required"))
-        alarmNotifier.item.send(i18nc("@title:notification UPS name", "UPS Monitor · %1", info.model || upsName),
+            details.push(labels.text("Battery replacement required"))
+        alarmNotifier.item.send(labels.contextual("@title:notification UPS name", "UPS Monitor · %1", info.model || upsName),
             details.join("\n"))
     }
 
     function formatPercent(value) {
         if (value === null || value === undefined || value === "") {
-            return i18n("N/A")
+            return labels.text("N/A")
         }
-        return i18nc("@item:intext battery percent", "%1%", Number(value).toFixed(0))
+        return labels.contextual("@item:intext battery percent", "%1%", Number(value).toFixed(0))
     }
 
     function formatNumber(value, unit, decimals) {
         if (value === null || value === undefined || value === "") {
-            return i18n("N/A")
+            return labels.text("N/A")
         }
         return Number(value).toFixed(decimals) + " " + unit
     }
@@ -350,7 +355,7 @@ PlasmoidItem {
     function formatRuntime(seconds) {
         const total = Number(seconds)
         if (!Number.isFinite(total) || total <= 0) {
-            return i18n("N/A")
+            return labels.text("N/A")
         }
 
         const hours = Math.floor(total / 3600)
@@ -358,12 +363,12 @@ PlasmoidItem {
 
         if (hours > 0) {
             if (minutes > 0) {
-                return i18nc("@item:intext runtime", "%1 h %2 min", hours, minutes)
+                return labels.contextual("@item:intext runtime", "%1 h %2 min", hours, minutes)
             }
-            return i18nc("@item:intext runtime", "%1 h", hours)
+            return labels.contextual("@item:intext runtime", "%1 h", hours)
         }
 
-        return i18nc("@item:intext runtime", "%1 min", Math.max(1, minutes))
+        return labels.contextual("@item:intext runtime", "%1 min", Math.max(1, minutes))
     }
 
     function extractPayload(data) {
@@ -399,7 +404,7 @@ PlasmoidItem {
             const payload = root.extractPayload(data)
 
             if (!payload.length) {
-                root.lastError = i18n("No data returned by helper")
+                root.lastError = labels.text("No data returned by helper")
                 root.info = {
                     ok: false,
                     upsName: root.upsName,
@@ -422,7 +427,7 @@ PlasmoidItem {
             try {
                 const parsed = JSON.parse(payload)
                 root.info = parsed
-                root.lastError = parsed.ok ? "" : (parsed.error || i18n("Unknown UPS error"))
+                root.lastError = parsed.ok ? "" : (parsed.error || labels.text("Unknown UPS error"))
                 const readTime = Date.now()
                 if (parsed.ok) {
                     root.lastSuccessfulReadMs = readTime
@@ -430,7 +435,7 @@ PlasmoidItem {
                 }
                 root.refreshDeadlineMs = readTime + (root.refreshSeconds * 1000)
             } catch (error) {
-                root.lastError = i18n("Invalid helper output")
+                root.lastError = labels.text("Invalid helper output")
                 root.info = {
                     ok: false,
                     upsName: root.upsName,

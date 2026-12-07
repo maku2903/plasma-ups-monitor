@@ -7,6 +7,11 @@ import org.kde.plasma.plasma5support as P5Support
 ColumnLayout {
     id: root
 
+    WidgetLanguage {
+        id: labels
+    }
+
+    property string cfg_uiLanguage: "system"
     property alias cfg_upsName: upsNameField.text
     property alias cfg_refreshSeconds: refreshSpin.value
     property alias cfg_showPanelIcon: panelIconCheckBox.checked
@@ -79,7 +84,32 @@ ColumnLayout {
     }
 
     QQC2.Label {
-        text: i18n("UPS name")
+        text: labels.text("Language")
+    }
+
+    QQC2.ComboBox {
+        textRole: "name"
+        valueRole: "code"
+        model: [
+            {name: labels.kdeText("Follow KDE language"), code: "system"},
+            {name: "English", code: "en"},
+            {name: "Deutsch", code: "de"},
+            {name: "Français", code: "fr"},
+            {name: "Polski", code: "pl"},
+            {name: "Italiano", code: "it"},
+            {name: "Español", code: "es"},
+            {name: "日本語", code: "ja"},
+            {name: "简体中文", code: "zh_CN"}
+        ]
+        currentIndex: {
+            const index = model.findIndex(option => option.code === root.cfg_uiLanguage)
+            return index < 0 ? 1 : index
+        }
+        onActivated: root.cfg_uiLanguage = currentValue
+    }
+
+    QQC2.Label {
+        text: labels.text("UPS name")
     }
 
     RowLayout {
@@ -92,7 +122,7 @@ ColumnLayout {
             model: detectedUpsModel
             textRole: "label"
             enabled: detectedUpsModel.count > 0
-            displayText: currentIndex >= 0 ? currentText : i18n("Detected local UPS")
+            displayText: currentIndex >= 0 ? currentText : labels.text("Detected local UPS")
 
             onActivated: {
                 if (currentIndex >= 0) {
@@ -102,7 +132,7 @@ ColumnLayout {
         }
 
         QQC2.Button {
-            text: i18n("Refresh")
+            text: labels.text("Refresh")
             onClicked: {
                 detectSource.connectedSources = []
                 detectSource.connectedSources = [root.detectCommand]
@@ -113,8 +143,8 @@ ColumnLayout {
     QQC2.Label {
         Layout.fillWidth: true
         text: detectedUpsModel.count > 0
-            ? i18n("Choose a detected local UPS or enter a custom NUT target below.")
-            : i18n("No local UPS detected. Enter a custom NUT target below, for example eaton@localhost.")
+            ? labels.text("Choose a detected local UPS or enter a custom NUT target below.")
+            : labels.text("No local UPS detected. Enter a custom NUT target below, for example eaton@localhost.")
         opacity: 0.7
         wrapMode: Text.WordWrap
     }
@@ -136,7 +166,7 @@ ColumnLayout {
     }
 
     QQC2.Label {
-        text: i18n("Refresh interval (seconds)")
+        text: labels.text("Refresh interval (seconds)")
     }
 
     QQC2.SpinBox {
@@ -148,29 +178,29 @@ ColumnLayout {
 
     QQC2.GroupBox {
         Layout.fillWidth: true
-        title: i18n("Show in panel")
+        title: labels.text("Show in panel")
 
         ColumnLayout {
             anchors.fill: parent
 
             QQC2.CheckBox {
                 id: panelIconCheckBox
-                text: i18n("Battery icon")
+                text: labels.text("Battery icon")
             }
 
             QQC2.CheckBox {
                 id: panelChargeCheckBox
-                text: i18n("Battery charge (%)")
+                text: labels.text("Battery charge (%)")
             }
 
             QQC2.CheckBox {
                 id: panelPowerCheckBox
-                text: i18n("Power (W)")
+                text: labels.text("Power (W)")
             }
 
             QQC2.CheckBox {
                 id: panelRuntimeCheckBox
-                text: i18n("Estimated runtime")
+                text: labels.text("Estimated runtime")
             }
         }
     }

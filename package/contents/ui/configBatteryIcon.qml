@@ -6,6 +6,10 @@ import org.kde.kirigami as Kirigami
 QQC2.ScrollView {
     id: page
 
+    WidgetLanguage {
+        id: labels
+    }
+
     property alias cfg_panelBatteryFixedSize: fixedSizeCheckBox.checked
     property alias cfg_panelBatteryWidth: widthSpinBox.value
     property alias cfg_panelBatteryHeight: heightSpinBox.value
@@ -37,7 +41,7 @@ QQC2.ScrollView {
 
         QQC2.CheckBox {
             id: fixedSizeCheckBox
-            text: i18n("Use a fixed battery size")
+            text: labels.text("Use a fixed battery size")
         }
 
         Kirigami.FormLayout {
@@ -46,7 +50,7 @@ QQC2.ScrollView {
 
             QQC2.SpinBox {
                 id: widthSpinBox
-                Kirigami.FormData.label: i18n("Width (px)")
+                Kirigami.FormData.label: labels.text("Width (px)")
                 from: 20
                 to: 160
                 editable: true
@@ -54,7 +58,7 @@ QQC2.ScrollView {
 
             QQC2.SpinBox {
                 id: heightSpinBox
-                Kirigami.FormData.label: i18n("Height (px)")
+                Kirigami.FormData.label: labels.text("Height (px)")
                 from: 8
                 to: 64
                 editable: true
@@ -63,12 +67,12 @@ QQC2.ScrollView {
 
         QQC2.CheckBox {
             id: stateBehavior
-            text: i18n("Change icon behavior based on UPS state")
+            text: labels.text("Change icon behavior based on UPS state")
         }
 
         QQC2.GroupBox {
             Layout.fillWidth: true
-            title: i18n("On battery")
+            title: labels.text("On battery")
             enabled: stateBehavior.checked
 
             BatteryStateProfile {
@@ -79,7 +83,7 @@ QQC2.ScrollView {
 
         QQC2.GroupBox {
             Layout.fillWidth: true
-            title: i18n("Low battery")
+            title: labels.text("Low battery")
             enabled: stateBehavior.checked
 
             ColumnLayout {
@@ -95,12 +99,12 @@ QQC2.ScrollView {
 
                     QQC2.CheckBox {
                         id: useChargeThreshold
-                        text: i18n("Warn at or below battery charge threshold")
+                        text: labels.text("Warn at or below battery charge threshold")
                     }
 
                     QQC2.SpinBox {
                         id: chargeThreshold
-                        Kirigami.FormData.label: i18n("Battery charge (%)")
+                        Kirigami.FormData.label: labels.text("Battery charge (%)")
                         enabled: useChargeThreshold.checked
                         from: 1
                         to: 100
@@ -109,12 +113,12 @@ QQC2.ScrollView {
 
                     QQC2.CheckBox {
                         id: useRuntimeThreshold
-                        text: i18n("Warn at or below runtime threshold")
+                        text: labels.text("Warn at or below runtime threshold")
                     }
 
                     QQC2.SpinBox {
                         id: runtimeThreshold
-                        Kirigami.FormData.label: i18n("Estimated runtime (minutes)")
+                        Kirigami.FormData.label: labels.text("Estimated runtime (minutes)")
                         enabled: useRuntimeThreshold.checked
                         from: 1
                         to: 120
@@ -126,48 +130,48 @@ QQC2.ScrollView {
 
         QQC2.GroupBox {
             Layout.fillWidth: true
-            title: i18n("Charging")
+            title: labels.text("Charging")
             enabled: stateBehavior.checked
 
             ColumnLayout {
                 width: parent.width
                 QQC2.CheckBox {
                     id: chargingOutline
-                    text: i18n("Use a green outline")
+                    text: labels.text("Use a green outline")
                 }
                 QQC2.CheckBox {
                     id: chargingPlug
-                    text: i18n("Show a plug marker")
+                    text: labels.text("Show a plug marker")
                 }
             }
         }
 
         QQC2.GroupBox {
             Layout.fillWidth: true
-            title: i18n("Alarm and battery replacement")
+            title: labels.text("Alarm and battery replacement")
             enabled: stateBehavior.checked
 
             ColumnLayout {
                 width: parent.width
                 QQC2.CheckBox {
                     id: alarmEmphasis
-                    text: i18n("Highlight the alarm on the panel")
+                    text: labels.text("Highlight the alarm on the panel")
                 }
                 QQC2.CheckBox {
                     id: notifyAlarm
-                    text: i18n("Send a desktop notification for a new alarm")
+                    text: labels.text("Send a desktop notification for a new alarm")
                 }
             }
         }
 
         QQC2.GroupBox {
             Layout.fillWidth: true
-            title: i18n("No telemetry")
+            title: labels.text("No telemetry")
             enabled: stateBehavior.checked
 
             QQC2.CheckBox {
                 id: unavailableAge
-                text: i18n("Show time since last successful reading")
+                text: labels.text("Show time since last successful reading")
             }
         }
     }

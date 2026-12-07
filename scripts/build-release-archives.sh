@@ -9,6 +9,8 @@ if [[ -z "$version" ]]; then
   exit 1
 fi
 
+python3 "$repo_root/scripts/build-translations.py"
+
 mkdir -p "$repo_root/dist"
 rm -f "$repo_root/dist/plasma-ups-monitor-$version.zip"
 rm -f "$repo_root/dist/plasma-ups-monitor-latest.zip"

@@ -5,6 +5,9 @@
       http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <kcfgfile name=""/>
   <group name="General">
+    <entry name="uiLanguage" type="String">
+      <default>system</default>
+    </entry>
     <entry name="upsName" type="String">
       <default>eaton@localhost</default>
     </entry>

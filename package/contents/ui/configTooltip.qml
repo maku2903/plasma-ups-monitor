@@ -3,6 +3,10 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
 ColumnLayout {
+
+    WidgetLanguage {
+        id: labels
+    }
     property alias cfg_showTooltipStatus: statusCheckBox.checked
     property alias cfg_showTooltipRuntime: runtimeCheckBox.checked
     property alias cfg_showTooltipLastPowerLoss: powerLossCheckBox.checked
@@ -18,62 +22,62 @@ ColumnLayout {
 
     QQC2.CheckBox {
         id: statusCheckBox
-        text: i18n("Status")
+        text: labels.text("Status")
     }
 
     QQC2.CheckBox {
         id: runtimeCheckBox
-        text: i18n("Estimated runtime")
+        text: labels.text("Estimated runtime")
     }
 
     QQC2.CheckBox {
         id: powerLossCheckBox
-        text: i18n("Last power loss")
+        text: labels.text("Last power loss")
     }
 
     QQC2.CheckBox {
         id: alarmCheckBox
-        text: i18n("Alarm details")
+        text: labels.text("Alarm details")
     }
 
     QQC2.CheckBox {
         id: chargeCheckBox
-        text: i18n("Battery charge (%)")
+        text: labels.text("Battery charge (%)")
     }
 
     QQC2.CheckBox {
         id: powerCheckBox
-        text: i18n("Power (W)")
+        text: labels.text("Power (W)")
     }
 
     QQC2.CheckBox {
         id: loadCheckBox
-        text: i18n("UPS load (%)")
+        text: labels.text("UPS load (%)")
     }
 
     QQC2.CheckBox {
         id: inputVoltageCheckBox
-        text: i18n("Input voltage")
+        text: labels.text("Input voltage")
     }
 
     QQC2.CheckBox {
         id: outputVoltageCheckBox
-        text: i18n("Output voltage")
+        text: labels.text("Output voltage")
     }
 
     QQC2.CheckBox {
         id: batteryStatusCheckBox
-        text: i18n("Battery health")
+        text: labels.text("Battery health")
     }
 
     QQC2.CheckBox {
         id: testResultCheckBox
-        text: i18n("Last self-test result")
+        text: labels.text("Last self-test result")
     }
 
     QQC2.CheckBox {
         id: lastReadingCheckBox
-        text: i18n("Time since last successful reading")
+        text: labels.text("Time since last successful reading")
     }
 
     Item {

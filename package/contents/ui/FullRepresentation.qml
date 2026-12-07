@@ -8,6 +8,10 @@ import org.kde.kirigami as Kirigami
 Item {
     id: fullRoot
 
+    WidgetLanguage {
+        id: labels
+    }
+
     anchors.fill: parent
     implicitWidth: Kirigami.Units.gridUnit * 24
     implicitHeight: Kirigami.Units.gridUnit * 15
@@ -57,7 +61,7 @@ Item {
 
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: i18n("Battery")
+                    text: labels.text("Battery")
                     color: fullRoot.batteryLabelColor
                 }
 
@@ -117,7 +121,7 @@ Item {
 
                         QQC2.Label {
                             Layout.fillWidth: true
-                            text: root.info.ok ? root.info.model : i18n("UPS Monitor")
+                            text: root.info.ok ? root.info.model : labels.text("UPS Monitor")
                             font.pointSize: fullRoot.compactHeightMode ? Kirigami.Theme.defaultFont.pointSize + 1 : Kirigami.Theme.defaultFont.pointSize + 3
                             font.bold: true
                             elide: Text.ElideRight
@@ -169,7 +173,7 @@ Item {
 
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: i18n("Alarm")
+                    text: labels.text("Alarm")
                     opacity: 0.7
                 }
 
@@ -199,7 +203,7 @@ Item {
 
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: i18n("Power")
+                        text: labels.text("Power")
                         opacity: 0.7
                     }
 
@@ -222,7 +226,7 @@ Item {
 
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: i18n("Voltage")
+                        text: labels.text("Voltage")
                         opacity: 0.7
                     }
 
@@ -245,7 +249,7 @@ Item {
 
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: i18n("Runtime")
+                        text: labels.text("Runtime")
                         opacity: 0.7
                     }
 
@@ -268,7 +272,7 @@ Item {
 
                     QQC2.Label {
                         Layout.fillWidth: true
-                        text: i18n("Load")
+                        text: labels.text("Load")
                         opacity: 0.7
                     }
 
@@ -291,7 +295,7 @@ Item {
 
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: i18n("Last power loss")
+                    text: labels.text("Last power loss")
                     opacity: 0.7
                 }
 

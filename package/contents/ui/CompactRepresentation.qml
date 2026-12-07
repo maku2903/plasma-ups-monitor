@@ -6,6 +6,10 @@ import org.kde.kirigami as Kirigami
 Item {
     id: compact
 
+    WidgetLanguage {
+        id: labels
+    }
+
     enum CarouselAnimation { Instant, HorizontalSlide, VerticalSlide, Fade, ReverseHorizontalSlide, ReverseVerticalSlide }
 
     readonly property int padding: Kirigami.Units.smallSpacing
@@ -296,7 +300,7 @@ Item {
                 Layout.fillWidth: true
                 font.bold: true
                 horizontalAlignment: Text.AlignLeft
-                text: root.showPanelCharge && root.info.ok ? root.percentText : i18n("UPS")
+                text: root.showPanelCharge && root.info.ok ? root.percentText : labels.text("UPS")
                 color: root.statusColor
                 elide: Text.ElideRight
             }
@@ -305,7 +309,7 @@ Item {
                 id: powerLabel
                 visible: root.showPanelPower
                 Layout.fillWidth: true
-                text: root.info.ok ? root.powerText : i18n("No data")
+                text: root.info.ok ? root.powerText : labels.text("No data")
                 opacity: 0.75
                 font.pointSize: Math.max(8, Kirigami.Theme.defaultFont.pointSize - 1)
                 elide: Text.ElideRight

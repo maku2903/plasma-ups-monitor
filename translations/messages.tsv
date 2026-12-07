@@ -1,0 +1,112 @@
+en	de	fr	pl	it	es	ja	zh_CN
+%1 ago	vor %1	il y a %1	%1 temu	%1 fa	hace %1	%1前	%1前
+%1 h	%1 Std.	%1 h	%1 godz.	%1 h	%1 h	%1時間	%1小时
+%1 h %2 min	%1 Std. %2 Min.	%1 h %2 min	%1 godz. %2 min	%1 h %2 min	%1 h %2 min	%1時間%2分	%1小时%2分钟
+%1 load	%1 Last	Charge %1	Obc. %1	Carico %1	Carga %1	負荷 %1	负载 %1
+%1 min	%1 Min.	%1 min	%1 min	%1 min	%1 min	%1分	%1分钟
+%1 s	%1 s	%1 s	%1 s	%1 s	%1 s	%1秒	%1秒
+%1%	%1 %	%1 %	%1%	%1%	%1 %	%1%	%1%
+0 min	0 Min.	0 min	0 min	0 min	0 min	0分	0分钟
+Alarm	Alarm	Alarme	Alarm	Allarme	Alarma	アラーム	警报
+Alarm and battery replacement	Alarm und Batteriewechsel	Alarme et remplacement de la batterie	Alarm i wymiana baterii	Allarme e sostituzione batteria	Alarma y sustitución de batería	アラームとバッテリー交換	警报和电池更换
+Alarm details	Alarmdetails	Détails de l’alarme	Szczegóły alarmu	Dettagli allarme	Detalles de la alarma	アラームの詳細	警报详情
+Alarm • Charging	Alarm • Wird geladen	Alarme • En charge	Alarm • Ładowanie	Allarme • In carica	Alarma • Cargando	アラーム • 充電中	警报 • 正在充电
+Alarm • On battery	Alarm • Batteriebetrieb	Alarme • Sur batterie	Alarm • Zasilanie bateryjne	Allarme • A batteria	Alarma • Con batería	アラーム • バッテリー駆動	警报 • 电池供电
+Alarm: %1	Alarm: %1	Alarme : %1	Alarm: %1	Allarme: %1	Alarma: %1	アラーム：%1	警报：%1
+Battery	Batterie	Batterie	Bateria	Batteria	Batería	バッテリー	电池
+Battery charge (%)	Batterieladung (%)	Charge de la batterie (%)	Naładowanie baterii (%)	Carica della batteria (%)	Carga de la batería (%)	バッテリー残量（%）	电池电量（%）
+Battery charge: %1	Batterieladung: %1	Charge de la batterie : %1	Naładowanie baterii: %1	Carica della batteria: %1	Carga de la batería: %1	バッテリー残量：%1	电池电量：%1
+Battery health	Batteriezustand	État de la batterie	Stan baterii	Stato della batteria	Estado de la batería	バッテリーの状態	电池健康状况
+Battery health: %1	Batteriezustand: %1	État de la batterie : %1	Stan baterii: %1	Stato della batteria: %1	Estado de la batería: %1	バッテリーの状態：%1	电池健康状况：%1
+Battery icon	Batteriesymbol	Icône de batterie	Ikona baterii	Icona della batteria	Icono de batería	バッテリーアイコン	电池图标
+Battery replacement required	Batteriewechsel erforderlich	Remplacement de la batterie nécessaire	Wymagana wymiana baterii	Sostituzione della batteria necessaria	Es necesario sustituir la batería	バッテリーの交換が必要です	需要更换电池
+Battery: %1	Batterie: %1	Batterie : %1	Bateria: %1	Batteria: %1	Batería: %1	バッテリー：%1	电池：%1
+Carousel	Wechselanzeige	Défilement	Karuzela	Rotazione	Rotación	ローテーション	轮播
+Change icon behavior based on UPS state	Symbolverhalten an USV-Status anpassen	Adapter l’icône à l’état de l’onduleur	Dostosuj zachowanie ikony do stanu UPS-a	Adatta il comportamento dell’icona allo stato dell’UPS	Adaptar el icono al estado del SAI	UPSの状態に応じてアイコンの動作を変える	根据 UPS 状态更改图标行为
+Charging	Wird geladen	En charge	Ładowanie	In carica	Cargando	充電中	正在充电
+Choose a detected local UPS or enter a custom NUT target below.	Wählen Sie eine erkannte lokale USV oder geben Sie unten ein NUT-Ziel ein.	Choisissez un onduleur local détecté ou saisissez une cible NUT ci-dessous.	Wybierz wykryty lokalny UPS lub wpisz poniżej własny adres NUT.	Scegli un UPS locale rilevato o inserisci una destinazione NUT qui sotto.	Elige un SAI local detectado o introduce abajo un destino NUT.	検出されたローカルUPSを選ぶか、下にNUT接続先を入力してください。	请选择检测到的本地 UPS，或在下方输入 NUT 目标。
+Color	Farbe	Couleur	Kolor	Colore	Color	色	颜色
+Critical	Kritisch	Critique	Krytyczny	Critico	Crítico	重大	严重
+Detected local UPS	Erkannte lokale USV	Onduleur local détecté	Wykryty lokalny UPS	UPS locale rilevato	SAI local detectado	検出されたローカルUPS	检测到的本地 UPS
+Estimated runtime	Geschätzte Restlaufzeit	Autonomie estimée	Szacowany czas pracy	Autonomia stimata	Autonomía estimada	推定残り時間	预计续航时间
+Estimated runtime (minutes)	Geschätzte Restlaufzeit (Minuten)	Autonomie estimée (minutes)	Szacowany czas pracy (minuty)	Autonomia stimata (minuti)	Autonomía estimada (minutos)	推定残り時間（分）	预计续航时间（分钟）
+Estimated runtime: %1	Geschätzte Restlaufzeit: %1	Autonomie estimée : %1	Szacowany czas pracy: %1	Autonomia stimata: %1	Autonomía estimada: %1	推定残り時間：%1	预计续航时间：%1
+Fade out and in	Aus- und einblenden	Fondu enchaîné	Wygaszenie i pojawienie się	Dissolvenza	Desvanecer y aparecer	フェードアウトとフェードイン	淡出再淡入
+Fade out and in duration (ms)	Dauer für Aus- und Einblenden (ms)	Durée du fondu (ms)	Czas wygaszenia i pojawienia się (ms)	Durata della dissolvenza (ms)	Duración del fundido (ms)	フェードの合計時間（ミリ秒）	淡出和淡入总时长（毫秒）
+General	Allgemein	Général	Ogólne	Generale	General	全般	常规
+Height (px)	Höhe (px)	Hauteur (px)	Wysokość (px)	Altezza (px)	Altura (px)	高さ（px）	高度（像素）
+Highlight the alarm on the panel	Alarm in der Kontrollleiste hervorheben	Mettre en évidence l’alarme dans le panneau	Wyróżnij alarm na pasku	Evidenzia l’allarme nel pannello	Resaltar la alarma en el panel	パネルでアラームを強調する	在面板上突出显示警报
+In %1	Eing. %1	Entrée %1	Wej. %1	Entr. %1	Ent. %1	入力 %1	输入 %1
+Input voltage	Eingangsspannung	Tension d’entrée	Napięcie wejściowe	Tensione in ingresso	Tensión de entrada	入力電圧	输入电压
+Input voltage: %1	Eingangsspannung: %1	Tension d’entrée : %1	Napięcie wejściowe: %1	Tensione in ingresso: %1	Tensión de entrada: %1	入力電圧：%1	输入电压：%1
+Instant	Sofort	Instantané	Natychmiastowo	Istantaneo	Instantáneo	即時	立即切换
+Invalid helper output	Ungültige Ausgabe des Hilfsprogramms	Sortie du programme auxiliaire non valide	Nieprawidłowe dane z programu pomocniczego	Uscita del programma ausiliario non valida	Salida no válida del programa auxiliar	補助プログラムの出力が無効です	辅助程序输出无效
+Keep normal readings	Normale Messwerte beibehalten	Conserver les relevés habituels	Zachowaj zwykłe odczyty	Mantieni i valori abituali	Mantener las lecturas habituales	通常の測定値を表示する	保留常规读数
+Last power loss	Letzter Stromausfall	Dernière coupure de courant	Ostatni zanik zasilania	Ultima interruzione di corrente	Último corte de corriente	最後の停電	上次断电
+Last power loss: %1	Letzter Stromausfall: %1	Dernière coupure de courant : %1	Ostatni zanik zasilania: %1	Ultima interruzione di corrente: %1	Último corte de corriente: %1	最後の停電：%1	上次断电：%1
+Last self-test result	Ergebnis des letzten Selbsttests	Résultat du dernier autotest	Wynik ostatniego autotestu	Risultato dell’ultimo autotest	Resultado de la última autoprueba	最後の自己診断結果	上次自检结果
+Last self-test: %1	Letzter Selbsttest: %1	Dernier autotest : %1	Ostatni autotest: %1	Ultimo autotest: %1	Última autoprueba: %1	最後の自己診断：%1	上次自检：%1
+Last successful reading: %1 ago	Letzte erfolgreiche Abfrage: vor %1	Dernier relevé réussi : il y a %1	Ostatni udany odczyt: %1 temu	Ultima lettura riuscita: %1 fa	Última lectura correcta: hace %1	最後に取得できた時刻：%1前	上次成功读取：%1前
+Load	Last	Charge	Obciążenie	Carico	Carga	負荷	负载
+Low battery	Niedriger Batteriestand	Batterie faible	Niski poziom baterii	Batteria scarica	Batería baja	バッテリー残量低下	电池电量低
+N/A	Nicht verfügbar	N/D	Brak danych	N/D	N/D	不明	无数据
+Never	Nie	Jamais	Nigdy	Mai	Nunca	なし	无记录
+No data	Keine Daten	Aucune donnée	Brak danych	Nessun dato	Sin datos	データなし	无数据
+No data returned by helper	Das Hilfsprogramm hat keine Daten geliefert	Le programme auxiliaire n’a renvoyé aucune donnée	Program pomocniczy nie zwrócił danych	Il programma ausiliario non ha restituito dati	El programa auxiliar no devolvió datos	補助プログラムからデータを取得できませんでした	辅助程序未返回数据
+No local UPS detected. Enter a custom NUT target below, for example eaton@localhost.	Keine lokale USV erkannt. Geben Sie unten ein NUT-Ziel ein, z. B. eaton@localhost.	Aucun onduleur local détecté. Saisissez une cible NUT ci-dessous, par exemple eaton@localhost.	Nie wykryto lokalnego UPS-a. Wpisz poniżej własny adres NUT, np. eaton@localhost.	Nessun UPS locale rilevato. Inserisci una destinazione NUT qui sotto, ad esempio eaton@localhost.	No se detectó ningún SAI local. Introduce abajo un destino NUT, por ejemplo, eaton@localhost.	ローカルUPSが見つかりません。下にNUT接続先（例：eaton@localhost）を入力してください。	未检测到本地 UPS。请在下方输入 NUT 目标，例如 eaton@localhost。
+No telemetry	Keine Messdaten	Aucune télémétrie	Brak odczytu	Nessuna telemetria	Sin telemetría	計測データなし	无遥测数据
+Nom. %1	Nennw. %1	Nom. %1	Nom. %1	Nom. %1	Nom. %1	公称 %1	标称 %1
+Nominal output voltage: %1	Nennausgangsspannung: %1	Tension de sortie nominale : %1	Nominalne napięcie wyjściowe: %1	Tensione nominale in uscita: %1	Tensión nominal de salida: %1	公称出力電圧：%1	标称输出电压：%1
+On battery	Batteriebetrieb	Sur batterie	Zasilanie bateryjne	A batteria	Con batería	バッテリー駆動	电池供电
+Online	Netzbetrieb	Sur secteur	Zasilanie sieciowe	Alimentazione di rete	Con alimentación de red	商用電源で動作中	市电供电
+Online • Charging	Netzbetrieb • Wird geladen	Sur secteur • En charge	Zasilanie sieciowe • Ładowanie	Alimentazione di rete • In carica	Con alimentación de red • Cargando	商用電源 • 充電中	市电供电 • 正在充电
+Out %1	Ausg. %1	Sortie %1	Wyj. %1	Usc. %1	Sal. %1	出力 %1	输出 %1
+Output voltage	Ausgangsspannung	Tension de sortie	Napięcie wyjściowe	Tensione in uscita	Tensión de salida	出力電圧	输出电压
+Output voltage: %1	Ausgangsspannung: %1	Tension de sortie : %1	Napięcie wyjściowe: %1	Tensione in uscita: %1	Tensión de salida: %1	出力電圧：%1	输出电压：%1
+Panel reading	Wert in der Kontrollleiste	Relevé dans le panneau	Odczyt na pasku	Valore nel pannello	Lectura en el panel	パネルに表示する値	面板读数
+Positive	Positiv	Positif	Pozytywny	Positivo	Positivo	正常	正常
+Power	Leistung	Puissance	Moc	Potenza	Potencia	電力	功率
+Power (W)	Leistung (W)	Puissance (W)	Moc (W)	Potenza (W)	Potencia (W)	電力（W）	功率（W）
+Power: %1	Leistung: %1	Puissance : %1	Moc: %1	Potenza: %1	Potencia: %1	電力：%1	功率：%1
+Pulse the icon	Symbol pulsieren lassen	Faire pulser l’icône	Pulsuj ikoną	Fai pulsare l’icona	Hacer pulsar el icono	アイコンを明滅させる	让图标闪动
+Refresh	Aktualisieren	Actualiser	Odśwież	Aggiorna	Actualizar	更新	刷新
+Refresh interval (seconds)	Aktualisierungsintervall (Sekunden)	Intervalle d’actualisation (secondes)	Częstotliwość odświeżania (sekundy)	Intervallo di aggiornamento (secondi)	Intervalo de actualización (segundos)	更新間隔（秒）	刷新间隔（秒）
+Replace battery	Batterie wechseln	Remplacer la batterie	Wymień baterię	Sostituisci la batteria	Sustituir la batería	バッテリーを交換してください	请更换电池
+Rotate panel readings	Werte in der Kontrollleiste wechseln	Faire défiler les relevés du panneau	Przełączaj odczyty na pasku	Fai ruotare i valori nel pannello	Alternar lecturas en el panel	パネルの測定値を切り替える	轮播面板读数
+Running on battery	Im Batteriebetrieb	Alimentation sur batterie	Praca na baterii	In funzione a batteria	Funcionando con batería	バッテリーで動作中	正在使用电池供电
+Runtime	Restlaufzeit	Autonomie	Czas pracy	Autonomia	Autonomía	残り時間	续航时间
+Send a desktop notification for a new alarm	Bei neuem Alarm eine Desktop-Benachrichtigung anzeigen	Afficher une notification pour une nouvelle alarme	Powiadamiaj o nowym alarmie	Mostra una notifica per un nuovo allarme	Mostrar una notificación cuando haya una nueva alarma	新しいアラームをデスクトップに通知する	出现新警报时发送桌面通知
+Show a plug marker	Steckersymbol anzeigen	Afficher un symbole de prise	Pokaż symbol wtyczki	Mostra un simbolo di spina	Mostrar un símbolo de enchufe	プラグマークを表示する	显示插头标记
+Show battery charge	Batterieladung anzeigen	Afficher la charge de la batterie	Pokaż naładowanie baterii	Mostra la carica della batteria	Mostrar la carga de la batería	バッテリー残量を表示する	显示电池电量
+Show estimated runtime	Geschätzte Restlaufzeit anzeigen	Afficher l’autonomie estimée	Pokaż szacowany czas pracy	Mostra l’autonomia stimata	Mostrar la autonomía estimada	推定残り時間を表示する	显示预计续航时间
+Show in panel	In der Kontrollleiste anzeigen	Afficher dans le panneau	Pokaż na pasku	Mostra nel pannello	Mostrar en el panel	パネルに表示	在面板中显示
+Show time since last successful reading	Zeit seit der letzten erfolgreichen Abfrage anzeigen	Afficher le temps écoulé depuis le dernier relevé réussi	Pokaż czas od ostatniego udanego odczytu	Mostra il tempo dall’ultima lettura riuscita	Mostrar el tiempo desde la última lectura correcta	最後に取得してからの経過時間を表示する	显示距上次成功读取的时间
+Slide bottom to top	Von unten nach oben schieben	Défiler de bas en haut	Przesuń z dołu do góry	Scorri dal basso verso l’alto	Deslizar de abajo arriba	下から上へスライド	从下向上滑动
+Slide left to right	Von links nach rechts schieben	Défiler de gauche à droite	Przesuń z lewej do prawej	Scorri da sinistra a destra	Deslizar de izquierda a derecha	左から右へスライド	从左向右滑动
+Slide right to left	Von rechts nach links schieben	Défiler de droite à gauche	Przesuń z prawej do lewej	Scorri da destra a sinistra	Deslizar de derecha a izquierda	右から左へスライド	从右向左滑动
+Slide top to bottom	Von oben nach unten schieben	Défiler de haut en bas	Przesuń z góry na dół	Scorri dall’alto verso il basso	Deslizar de arriba abajo	上から下へスライド	从上向下滑动
+Status	Status	État	Stan	Stato	Estado	状態	状态
+Test: %1	Test: %1	Test : %1	Test: %1	Test: %1	Prueba: %1	診断：%1	自检：%1
+Theme default	Designstandard	Par défaut du thème	Domyślny z motywu	Predefinito del tema	Predeterminado del tema	テーマの既定色	主题默认颜色
+Time per reading (seconds)	Dauer pro Wert (Sekunden)	Durée par relevé (secondes)	Czas na odczyt (sekundy)	Durata per valore (secondi)	Tiempo por lectura (segundos)	各測定値の表示時間（秒）	每项读数显示时长（秒）
+Time since last successful reading	Zeit seit der letzten erfolgreichen Abfrage	Temps depuis le dernier relevé réussi	Czas od ostatniego udanego odczytu	Tempo dall’ultima lettura riuscita	Tiempo desde la última lectura correcta	最後に取得してからの経過時間	距上次成功读取的时间
+Tooltip	Kurzinfo	Infobulle	Podpowiedź	Suggerimento	Información emergente	ツールチップ	工具提示
+Transition	Übergang	Transition	Przejście	Transizione	Transición	切り替え効果	过渡效果
+UPS	USV	Onduleur	UPS	UPS	SAI	UPS	UPS
+UPS Monitor	USV-Monitor	Moniteur d’onduleur	Monitor UPS	Monitor UPS	Monitor de SAI	UPSモニター	UPS 监视器
+UPS Monitor · %1	USV-Monitor · %1	Moniteur d’onduleur · %1	Monitor UPS · %1	Monitor UPS · %1	Monitor de SAI · %1	UPSモニター · %1	UPS 监视器 · %1
+UPS alarm	USV-Alarm	Alarme de l’onduleur	Alarm UPS-a	Allarme UPS	Alarma del SAI	UPSアラーム	UPS 警报
+UPS load (%)	USV-Last (%)	Charge de l’onduleur (%)	Obciążenie UPS-a (%)	Carico UPS (%)	Carga del SAI (%)	UPS負荷（%）	UPS 负载（%）
+UPS load: %1	USV-Last: %1	Charge de l’onduleur : %1	Obciążenie UPS-a: %1	Carico UPS: %1	Carga del SAI: %1	UPS負荷：%1	UPS 负载：%1
+UPS name	USV-Name	Nom de l’onduleur	Nazwa UPS-a	Nome dell’UPS	Nombre del SAI	UPS名	UPS 名称
+Unavailable	Nicht verfügbar	Indisponible	Niedostępny	Non disponibile	No disponible	利用できません	不可用
+Unknown UPS error	Unbekannter USV-Fehler	Erreur inconnue de l’onduleur	Nieznany błąd UPS-a	Errore UPS sconosciuto	Error desconocido del SAI	UPSの不明なエラー	未知的 UPS 错误
+Use a fixed battery size	Feste Symbolgröße verwenden	Utiliser une taille d’icône fixe	Użyj stałego rozmiaru baterii	Usa una dimensione fissa per l’icona	Usar un tamaño fijo para la batería	バッテリーアイコンを固定サイズにする	使用固定电池图标大小
+Use a green outline	Grüne Umrandung verwenden	Utiliser un contour vert	Użyj zielonego obrysu	Usa un contorno verde	Usar un contorno verde	緑の枠を使う	使用绿色边框
+Voltage	Spannung	Tension	Napięcie	Tensione	Tensión	電圧	电压
+Warn at or below battery charge threshold	Bei Erreichen oder Unterschreiten der Ladegrenze warnen	Avertir au seuil de charge de la batterie ou en dessous	Ostrzegaj po osiągnięciu progu naładowania	Avvisa al raggiungimento o al di sotto della soglia di carica	Avisar al alcanzar o bajar del umbral de carga	バッテリー残量がしきい値以下になったら警告する	电量达到或低于阈值时警告
+Warn at or below runtime threshold	Bei Erreichen oder Unterschreiten der Restlaufzeitgrenze warnen	Avertir au seuil d’autonomie ou en dessous	Ostrzegaj po osiągnięciu progu czasu pracy	Avvisa al raggiungimento o al di sotto della soglia di autonomia	Avisar al alcanzar o bajar del umbral de autonomía	残り時間がしきい値以下になったら警告する	续航时间达到或低于阈值时警告
+Warning	Warnung	Avertissement	Ostrzegawczy	Avviso	Advertencia	警告	警告
+Width (px)	Breite (px)	Largeur (px)	Szerokość (px)	Larghezza (px)	Anchura (px)	幅（px）	宽度（像素）
+Language	Sprache	Langue	Język	Lingua	Idioma	言語	语言
+Follow KDE language	KDE-Sprache verwenden	Utiliser la langue de KDE	Użyj języka KDE	Usa la lingua di KDE	Usar el idioma de KDE	KDEの言語を使用する	使用 KDE 的语言
