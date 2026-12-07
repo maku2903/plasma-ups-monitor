@@ -8,6 +8,10 @@ See your UPS charge, estimated runtime, and load in KDE Plasma 6. Put a compact 
 
 ![Animated demo of the UPS readings carousel inside the Plasma panel battery icon](screenshots/panel-carousel.gif)
 
+**Battery warning demo.** The orange battery icon pulses as the carousel shows UPS load, output voltage, and battery charge.
+
+![Pulsing orange battery icon cycling through UPS load, output voltage, and charge](screenshots/panel-battery-warning.gif)
+
 ## Panel and desktop views
 
 **Panel.** Keep charge, watts, or runtime in view. Hover for the readings and events you select.
