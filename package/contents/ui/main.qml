@@ -3,6 +3,8 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
+import "UpsState.js" as UpsState
+import "UpsIncidentHistory.js" as UpsIncidentHistory
 
 PlasmoidItem {
     id: root
@@ -27,6 +29,50 @@ PlasmoidItem {
         ? Qt.size(Math.max(20, Math.min(160, Plasmoid.configuration.panelBatteryWidth)),
                   Math.max(8, Math.min(64, Plasmoid.configuration.panelBatteryHeight)))
         : Qt.size(0, 0)
+    readonly property bool stateBehaviorEnabled: Plasmoid.configuration.stateBehaviorEnabled
+    readonly property string panelState: UpsState.presentation(info, Plasmoid.configuration)
+    readonly property int incidentFlags: UpsState.incidentFlags(info)
+    property int previousIncidentFlags: -1
+    readonly property bool panelStateUnavailable: stateBehaviorEnabled && panelState === UpsState.Unavailable
+    readonly property bool panelIconPulses: {
+        const config = Plasmoid.configuration
+        if (!stateBehaviorEnabled)
+            return info.onBattery
+        return panelState === UpsState.Low ? config.stateLowPulse
+            : panelState === UpsState.OnBattery && config.stateOnBatteryPulse
+    }
+    readonly property color panelOutlineColor: {
+        if (!stateBehaviorEnabled)
+            return isCharging || hasAlarm || info.onBattery ? statusColor : Kirigami.Theme.textColor
+
+        const config = Plasmoid.configuration
+        if (panelState === UpsState.Alarm && config.stateAlarmEmphasis)
+            return Kirigami.Theme.negativeTextColor
+        if (panelState === UpsState.Charging && config.stateChargingOutline)
+            return Kirigami.Theme.positiveTextColor
+
+        const palette = [Kirigami.Theme.textColor, Kirigami.Theme.neutralTextColor,
+            Kirigami.Theme.negativeTextColor, Kirigami.Theme.positiveTextColor]
+        const colorIndex = panelState === UpsState.Low ? config.stateLowColor
+            : panelState === UpsState.OnBattery ? config.stateOnBatteryColor : 0
+        return palette[colorIndex] || palette[0]
+    }
+    readonly property bool panelPlugMarker: stateBehaviorEnabled && panelState === UpsState.Charging
+        && Plasmoid.configuration.stateChargingPlug
+    readonly property bool panelAlarmMarker: stateBehaviorEnabled
+        && (panelState === UpsState.Low || (incidentFlags !== 0 && Plasmoid.configuration.stateAlarmEmphasis))
+    readonly property string panelPinnedReadout: {
+        if (!stateBehaviorEnabled)
+            return ""
+        const config = Plasmoid.configuration
+        if (panelStateUnavailable)
+            return config.stateUnavailableAge && lastSuccessfulReadMs > 0 ? carouselLastReadingText : ""
+
+        const preference = panelState === UpsState.Low ? config.stateLowReading
+            : panelState === UpsState.OnBattery ? config.stateOnBatteryReading : 0
+        const key = UpsState.readingKey(info, preference)
+        return key ? root[key] : ""
+    }
     readonly property bool panelCarouselEnabled: Plasmoid.configuration.panelCarouselEnabled
     readonly property int panelCarouselSeconds: Math.max(1, Math.min(60, Plasmoid.configuration.panelCarouselSeconds || 3))
     readonly property int panelCarouselAnimation: Plasmoid.configuration.panelCarouselAnimation
@@ -127,6 +173,8 @@ PlasmoidItem {
     readonly property string inputVoltageText: formatNumber(info.inputVoltage, "V", 0)
     property string voltageText: formatNumber(info.outputVoltage, "V", 0)
     property string runtimeTextValue: formatRuntime(info.runtimeSeconds)
+    readonly property string pinnedRuntimeText: info.runtimeSeconds === 0
+        ? i18nc("@info:tooltip zero remaining time", "0 min") : runtimeTextValue
     property string loadText: formatNumber(info.loadPercent, "%", 0)
     property string lastPowerLossText: info.ok && info.lastPowerLoss ? info.lastPowerLoss : i18n("Never")
     readonly property int lastReadingSeconds: lastSuccessfulReadMs > 0
@@ -145,6 +193,12 @@ PlasmoidItem {
         if (!info.ok) {
             return i18n("Unavailable")
         }
+        if (stateBehaviorEnabled && panelState === UpsState.Low)
+            return i18n("Low battery")
+        if (stateBehaviorEnabled && (incidentFlags & UpsState.ReplacementEvent))
+            return i18n("Replace battery")
+        if (stateBehaviorEnabled && panelState === UpsState.Alarm && !hasAlarm)
+            return i18n("Alarm")
         if (hasAlarm) {
             if (info.onBattery) {
                 return i18n("Alarm • On battery")
@@ -154,7 +208,7 @@ PlasmoidItem {
         if (info.onBattery) {
             return i18n("Running on battery")
         }
-        if (isCharging) {
+        if (isCharging || (stateBehaviorEnabled && panelState === UpsState.Charging)) {
             return i18n("Online • Charging")
         }
         return i18n("Online")
@@ -180,8 +234,15 @@ PlasmoidItem {
         if (config.showTooltipLastPowerLoss) {
             lines.push(i18nc("@info:tooltip", "Last power loss: %1", lastPowerLossText))
         }
-        if (config.showTooltipAlarm && hasAlarm) {
-            lines.push(i18nc("@info:tooltip", "Alarm: %1", info.alarm))
+        if (config.showTooltipAlarm || (stateBehaviorEnabled && config.stateAlarmEmphasis)) {
+            if (hasAlarm) {
+                lines.push(i18nc("@info:tooltip", "Alarm: %1", info.alarm))
+            } else if (stateBehaviorEnabled && (incidentFlags & UpsState.AlarmEvent)) {
+                lines.push(i18n("UPS alarm"))
+            }
+            if (stateBehaviorEnabled && (incidentFlags & UpsState.ReplacementEvent)) {
+                lines.push(i18n("Battery replacement required"))
+            }
         }
         if (config.showTooltipCharge && Number.isFinite(info.batteryPercent)) {
             lines.push(i18nc("@info:tooltip", "Battery charge: %1", percentText))
@@ -219,7 +280,16 @@ PlasmoidItem {
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar ? fullRepresentation : compactRepresentation
 
     onRefreshSecondsChanged: refreshDeadlineMs = Date.now() + (refreshSeconds * 1000)
-    onUpsNameChanged: lastSuccessfulReadMs = 0
+    onUpsNameChanged: {
+        lastSuccessfulReadMs = 0
+        previousIncidentFlags = -1
+    }
+
+    Loader {
+        id: alarmNotifier
+        active: root.stateBehaviorEnabled && Plasmoid.configuration.stateNotifyAlarm
+        source: "AlarmNotification.qml"
+    }
 
     Timer {
         interval: 100
@@ -242,6 +312,25 @@ PlasmoidItem {
 
     function hasStatusToken(token) {
         return statusTokens().indexOf(token) >= 0
+    }
+
+    function observeIncidents(info) {
+        if (!info.ok)
+            return
+
+        const current = UpsState.incidentFlags(info)
+        const raised = UpsIncidentHistory.observe(upsName.trim(), previousIncidentFlags, current, alarmNotifier.item !== null)
+        previousIncidentFlags = current
+        if (!raised)
+            return
+
+        const details = []
+        if (raised & UpsState.AlarmEvent)
+            details.push(String(info.alarm || "").trim() || i18n("UPS alarm"))
+        if (raised & UpsState.ReplacementEvent)
+            details.push(i18n("Battery replacement required"))
+        alarmNotifier.item.send(i18nc("@title:notification UPS name", "UPS Monitor · %1", info.model || upsName),
+            details.join("\n"))
     }
 
     function formatPercent(value) {
@@ -337,6 +426,7 @@ PlasmoidItem {
                 const readTime = Date.now()
                 if (parsed.ok) {
                     root.lastSuccessfulReadMs = readTime
+                    root.observeIncidents(parsed)
                 }
                 root.refreshDeadlineMs = readTime + (root.refreshSeconds * 1000)
             } catch (error) {
