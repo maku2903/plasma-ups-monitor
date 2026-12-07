@@ -9,6 +9,10 @@ ColumnLayout {
 
     property alias cfg_upsName: upsNameField.text
     property alias cfg_refreshSeconds: refreshSpin.value
+    property alias cfg_showPanelIcon: panelIconCheckBox.checked
+    property alias cfg_showPanelCharge: panelChargeCheckBox.checked
+    property alias cfg_showPanelPower: panelPowerCheckBox.checked
+    property alias cfg_showPanelRuntime: panelRuntimeCheckBox.checked
 
     spacing: Kirigami.Units.largeSpacing
 
@@ -140,6 +144,35 @@ ColumnLayout {
         from: 3
         to: 3600
         editable: true
+    }
+
+    QQC2.GroupBox {
+        Layout.fillWidth: true
+        title: i18n("Show in panel")
+
+        ColumnLayout {
+            anchors.fill: parent
+
+            QQC2.CheckBox {
+                id: panelIconCheckBox
+                text: i18n("Battery icon")
+            }
+
+            QQC2.CheckBox {
+                id: panelChargeCheckBox
+                text: i18n("Battery charge (%)")
+            }
+
+            QQC2.CheckBox {
+                id: panelPowerCheckBox
+                text: i18n("Power (W)")
+            }
+
+            QQC2.CheckBox {
+                id: panelRuntimeCheckBox
+                text: i18n("Estimated runtime")
+            }
+        }
     }
 
     Item {
