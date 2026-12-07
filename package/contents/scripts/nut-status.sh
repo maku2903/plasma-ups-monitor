@@ -8,18 +8,27 @@ LOCAL_LAST_ONBATT_FILE="${STATE_DIR}/last-onbatt-epoch"
 LOCAL_PREV_ONBATT_FILE="${STATE_DIR}/previous-onbatt"
 
 json_escape() {
-    printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+    printf '%s\n' "$1" | awk '{
+        if (NR > 1) printf "\\n"
+        gsub(/\\/, "\\\\\\\\")
+        gsub(/"/, "\\\"")
+        gsub(/\b/, "\\b")
+        gsub(/\f/, "\\f")
+        gsub(/\t/, "\\t")
+        gsub(/\r/, "\\r")
+        printf "%s", $0
+    }'
 }
 
 json_number_or_null() {
-    case "${1-}" in
-        "")
-            printf 'null'
-            ;;
-        *)
-            printf '%s' "$1"
-            ;;
-    esac
+    printf '%s\n' "${1-}" | LC_ALL=C awk '
+        /^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$/ {
+            number = sprintf("%.15g", $0 + 0)
+        }
+        END {
+            printf "%s", number ~ /^-?[0-9]/ ? number : "null"
+        }
+    '
 }
 
 read_first_existing_timestamp() {
@@ -46,23 +55,34 @@ if ! output="$(upsc "$UPS_NAME" 2>&1)"; then
 fi
 
 get_value() {
-    printf '%s\n' "$output" | sed -n "s/^$1: //p" | head -n 1
+    printf '%s\n' "$output" | awk -v prefix="$1: " 'index($0, prefix) == 1 {
+        print substr($0, length(prefix) + 1)
+        exit
+    }'
 }
 
 status="$(get_value 'ups.status')"
 model="$(get_value 'ups.model')"
 charge="$(get_value 'battery.charge')"
 watts="$(get_value 'ups.realpower')"
-voltage="$(get_value 'output.voltage')"
+input_voltage="$(get_value 'input.voltage')"
+voltage="$(json_number_or_null "$(get_value 'output.voltage')")"
+output_voltage_nominal=false
 runtime="$(get_value 'battery.runtime')"
 load="$(get_value 'ups.load')"
 alarm="$(get_value 'ups.alarm')"
+battery_status="$(get_value 'battery.status')"
+charger_status="$(get_value 'battery.charger.status')"
+test_result="$(get_value 'ups.test.result')"
 last_onbatt=""
 last_onbatt_epoch=""
 previous_onbatt=false
 
-if [ -z "$voltage" ]; then
-    voltage="$(get_value 'output.voltage.nominal')"
+if [ "$voltage" = null ]; then
+    voltage="$(json_number_or_null "$(get_value 'output.voltage.nominal')")"
+    if [ "$voltage" != null ]; then
+        output_voltage_nominal=true
+    fi
 fi
 
 on_battery=false
@@ -104,9 +124,11 @@ printf ','
 printf '"powerWatts":'
 json_number_or_null "$watts"
 printf ','
-printf '"outputVoltage":'
-json_number_or_null "$voltage"
+printf '"inputVoltage":'
+json_number_or_null "$input_voltage"
 printf ','
+printf '"outputVoltage":%s,' "$voltage"
+printf '"outputVoltageIsNominal":%s,' "$output_voltage_nominal"
 printf '"runtimeSeconds":'
 json_number_or_null "$runtime"
 printf ','
@@ -114,6 +136,9 @@ printf '"loadPercent":'
 json_number_or_null "$load"
 printf ','
 printf '"alarm":"%s",' "$(json_escape "$alarm")"
+printf '"batteryStatus":"%s",' "$(json_escape "$battery_status")"
+printf '"chargerStatus":"%s",' "$(json_escape "$charger_status")"
+printf '"testResult":"%s",' "$(json_escape "$test_result")"
 printf '"lastPowerLoss":"%s",' "$(json_escape "$last_onbatt")"
 printf '"error":""'
 printf '}\n'
