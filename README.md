@@ -4,7 +4,7 @@ See your UPS charge, estimated runtime, and load in KDE Plasma 6. Put a compact 
 
 [Download the latest release](https://github.com/maku2903/plasma-ups-monitor/releases/latest) · [KDE Store](https://store.kde.org/p/2364633) · [Check UPS compatibility](https://networkupstools.org/stable-hcl.html)
 
-The screenshots and features below describe the development branch. [Install from source](#install-the-development-version) to try features ahead of the published builds.
+The screenshots and settings below show version 0.3.0.
 
 ## Panel and desktop views
 

@@ -26,7 +26,7 @@
         "Name[ja]": "UPSモニター",
         "Name[pl]": "Monitor UPS",
         "Name[zh_CN]": "UPS 监视器",
-        "Version": "0.2.1",
+        "Version": "0.3.0",
         "Website": "https://github.com/maku2903/plasma-ups-monitor"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
