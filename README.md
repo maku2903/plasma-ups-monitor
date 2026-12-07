@@ -1,107 +1,86 @@
 # Plasma UPS Monitor
 
-Plasma 6 widget for monitoring a UPS exposed through NUT (`upsc`).
+See your UPS charge, estimated runtime, and load in KDE Plasma 6. Put a compact battery display in the panel or add a detailed readout to the desktop. Both work with a local or remote UPS served by Network UPS Tools (NUT).
 
-The widget is built for Plasma Desktop and reads standard NUT fields instead of
-talking to vendor-specific software directly. It works best with a local NUT
-server, but it can also monitor a remote target if `upsc <name>@<host>` works
-on the machine running Plasma.
+[Download the latest release](https://github.com/maku2903/plasma-ups-monitor/releases/latest) · [KDE Store](https://store.kde.org/p/2364633) · [Check UPS compatibility](https://networkupstools.org/stable-hcl.html)
 
-## Repository
+The screenshots and features below describe the development branch. [Install from source](#install-the-development-version) to try features ahead of the published builds.
 
-- GitHub: <https://github.com/maku2903/plasma-ups-monitor>
+## Panel and desktop views
 
-## Screenshot
+**Panel.** Keep charge, watts, or runtime in view. Hover for the readings and events you select. The example below shows a low-battery warning with the remaining runtime pinned in the battery icon.
 
-![UPS Monitor screenshot](screenshots/widget-default.png)
+![Plasma panel widget showing four minutes of remaining runtime, with a tooltip listing low-battery status, charge, power, load, and the last outage](screenshots/panel-tooltip.png)
 
-## Features
+**Desktop.** See the UPS model, power source, battery charge, power, output voltage, estimated runtime, load, and last observed outage together.
 
-- battery percentage
-- estimated runtime
-- load percentage
-- real power in watts when reported by NUT
-- output voltage
-- raw UPS alarm text
-- last detected power-loss timestamp
-- configurable refresh interval
-- selectable detected local UPS target or manual NUT target entry
+![Desktop Monitor UPS widget showing an Eaton Ellipse ECO 1600 running on battery at 72 percent, with power, voltage, runtime, load, and last outage](screenshots/desktop-overview.png)
 
-## Requirements
+The screenshots use sample UPS readings in the Breeze Dark theme.
 
-- Plasma 6
-- `kpackagetool6`
-- NUT client tools with `/usr/bin/upsc`
-- a reachable NUT target such as `eaton@localhost`
-- GNU `date` for local timestamp formatting
+## What you can customize
 
-## Install
+| Setting | What it does |
+| --- | --- |
+| **Panel readings** | Show or hide the battery icon, charge, power, and runtime. The battery fill follows the reported charge. Set a fixed icon size if you prefer. |
+| **Tooltip** | Choose the readings and events shown on hover, including input and output voltage, battery health, the last self-test result, and the age of the last successful reading. |
+| **Carousel** | Rotate selected readings on the panel or inside the battery icon. Set the interval and choose instant switching, a directional slide, or a fade with adjustable duration. |
+| **Battery states** | Choose colors, pulsing, and a pinned reading for battery operation and low battery. Configure charging and alarm indicators and the display when telemetry is unavailable. |
+| **Notifications** | Opt in to desktop notifications for new UPS alarms and battery replacement events. Multiple widgets watching the same configured UPS receive one notification per incident in a Plasma session. |
+| **Language** | Follow KDE or choose English, German, French, Polish, Italian, Spanish, Japanese, or Simplified Chinese. English fills in missing translations. |
 
-Install from the project directory:
+<details>
+<summary>Preview the carousel and battery settings</summary>
+
+**Carousel settings.** Select readings, their display interval, and how the widget switches between them.
+
+![Carousel settings with four readings selected and a 700 millisecond fade transition](screenshots/carousel-settings.png)
+
+**Battery icon settings.** Set a fixed size and tailor the display when the UPS switches to battery or reaches a warning threshold.
+
+![Battery icon settings with a fixed size, separate on-battery and low-battery profiles, and warning thresholds of 20 percent or 5 minutes](screenshots/battery-behavior.png)
+
+</details>
+
+## Install and connect
+
+1. Use **KDE Plasma 6** on a machine with the NUT client command `upsc`. Your NUT server can run on the same machine or on another host. Check that the client can read your UPS. Replace the example address with yours.
+
+   ```bash
+   upsc eaton@localhost
+   ```
+
+2. Download [the latest widget ZIP](https://github.com/maku2903/plasma-ups-monitor/releases/latest/download/plasma-ups-monitor-latest.zip). Install it through Plasma’s **Get New Widgets** menu or run the command below from the download directory. For an existing installation, use `-u` in place of `-i`. See the [Plasma widget guide](https://docs.kde.org/stable_kf6/en/plasma-desktop/plasma-desktop/plasma-desktop.pdf#page=14).
+
+   ```bash
+   kpackagetool6 -t Plasma/Applet -i plasma-ups-monitor-latest.zip
+   ```
+
+3. Use **Add Widgets** to place **UPS Monitor** on your panel or desktop. Open its settings, choose a detected local UPS or enter a NUT target such as `ups@192.168.1.20`, and apply. The initial target is `eaton@localhost` and the default refresh interval is 10 seconds.
+
+### Install the development version
 
 ```bash
+git clone https://github.com/maku2903/plasma-ups-monitor.git
+cd plasma-ups-monitor
 kpackagetool6 -t Plasma/Applet -i package
 ```
 
-Update an existing local install:
+Use `-u package` to update an existing installation from the checkout.
 
-```bash
-kpackagetool6 -t Plasma/Applet -u package
-```
+## Readings and warnings
 
-Remove it:
-
-```bash
-kpackagetool6 -t Plasma/Applet -r io.maciek.plasma.upsmonitor
-```
-
-## Download
-
-- latest release: <https://github.com/maku2903/plasma-ups-monitor/releases>
-- stable direct zip: <https://github.com/maku2903/plasma-ups-monitor/releases/latest/download/plasma-ups-monitor-latest.zip>
-- packaged plasmoid zip: `dist/plasma-ups-monitor-0.2.1.zip`
+- Available readings depend on the UPS and its NUT driver. Missing readings can appear as **N/A** in the desktop view. The carousel skips unavailable readings, and the tooltip omits optional fields that the device does not report.
+- The widget records the last outage it observes when the UPS switches to battery power. If the driver reports only nominal output voltage, the tooltip labels that value as nominal.
+- State-specific behavior starts disabled. Enable it under **Battery icon** to use profiles and thresholds. The initial low-battery thresholds are **20% charge** or **5 minutes of estimated runtime** while on battery. The widget also honors NUT’s low-battery flag.
+- A pinned reading pauses the carousel. The normal display resumes when the warning clears. Desktop notifications use KDE’s notification QML module when available.
 
 ## Development
 
-Run the widget in a standalone window:
-
-```bash
-plasmawindowed io.maciek.plasma.upsmonitor
-```
-
-Reinstall the current working copy after changes:
-
-```bash
-kpackagetool6 -t Plasma/Applet -u package
-```
-
-## Configuration
-
-The widget exposes:
-
-- `UPS name`: a detected local UPS target from `upsc -l`, or any manual NUT target
-- `Refresh interval`: polling interval in seconds
-
-Defaults:
-
-- UPS name: `eaton@localhost`
-- Refresh interval: `10`
-
-## Notes
-
-- The widget shows what NUT reports. If a driver or UPS firmware exposes
-  misleading alarm or status flags, the UI will reflect that.
-- Some fields are optional in NUT. If your UPS does not expose wattage,
-  runtime, or alarm text, those entries may show `N/A` or remain empty.
-- `Last power loss` is tracked locally by the widget helper based on observed
-  `OL -> OB` transitions.
-
-## Project Layout
-
-- `package/metadata.json`: Plasma package metadata
-- `package/contents/ui/`: QML UI
-- `package/contents/scripts/nut-status.sh`: helper that reads NUT and emits JSON
-- `CMakeLists.txt`: optional install support for Plasma packaging workflows
+- Run `plasmawindowed io.maciek.plasma.upsmonitor` to preview an installed copy.
+- Run `qmltestrunner -input tests` with the Qt 6 test runner to check settings, language selection, and UPS state handling.
+- Edit `translations/messages.tsv` and run `python3 scripts/build-translations.py` to rebuild translations. This requires GNU gettext (`msgfmt`).
+- Run `bash scripts/build-release-archives.sh` to build versioned and stable-name ZIPs in `dist/`.
 
 ## License
 
