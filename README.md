@@ -4,19 +4,21 @@ See your UPS charge, estimated runtime, and load in KDE Plasma 6. Put a compact 
 
 [Download the latest release](https://github.com/maku2903/plasma-ups-monitor/releases/latest) · [KDE Store](https://store.kde.org/p/2364633) · [Check UPS compatibility](https://networkupstools.org/stable-hcl.html)
 
-The screenshots and settings below show version 0.3.0.
+**Panel demo.** The battery icon cycles through UPS readings.
+
+![Animated demo of the UPS readings carousel inside the Plasma panel battery icon](screenshots/panel-carousel.gif)
 
 ## Panel and desktop views
 
-**Panel.** Keep charge, watts, or runtime in view. Hover for the readings and events you select. The example below shows a low-battery warning with the remaining runtime pinned in the battery icon.
+**Panel.** Keep charge, watts, or runtime in view. Hover for the readings and events you select.
 
-![Plasma panel widget showing four minutes of remaining runtime, with a tooltip listing low-battery status, charge, power, load, and the last outage](screenshots/panel-tooltip.png)
+![Plasma panel battery icon showing 42 minutes of runtime and a tooltip with UPS status, charge, power, load, voltage, and the last outage](screenshots/panel-tooltip.png)
 
 **Desktop.** See the UPS model, power source, battery charge, power, output voltage, estimated runtime, load, and last observed outage together.
 
-![Desktop Monitor UPS widget showing an Eaton Ellipse ECO 1600 running on battery at 72 percent, with power, voltage, runtime, load, and last outage](screenshots/desktop-overview.png)
+![Desktop UPS Monitor showing an online Eaton Ellipse ECO 1600 at 100 percent charge with power, voltage, runtime, load, and last outage](screenshots/desktop-overview.png)
 
-The screenshots use sample UPS readings in the Breeze Dark theme.
+The screenshots show UPS Monitor 0.3.0 in the Breeze Dark theme.
 
 ## What you can customize
 
@@ -30,15 +32,25 @@ The screenshots use sample UPS readings in the Breeze Dark theme.
 | **Language** | Follow KDE or choose English, German, French, Polish, Italian, Spanish, Japanese, or Simplified Chinese. English fills in missing translations. |
 
 <details>
-<summary>Preview the carousel and battery settings</summary>
+<summary>Preview the settings</summary>
+
+**General settings.** Choose the language, NUT target, refresh interval, and panel readings.
+
+![General settings with language selection, UPS connection, and controls for what appears in the panel](screenshots/general-settings.png)
+
+**Tooltip settings.** Choose the status, history, and live readings shown on hover.
+
+![Tooltip settings grouped into status and history and live readings](screenshots/tooltip-settings.png)
 
 **Carousel settings.** Select readings, their display interval, and how the widget switches between them.
 
-![Carousel settings with four readings selected and a 700 millisecond fade transition](screenshots/carousel-settings.png)
+![Carousel settings with selected readings, a four-second interval, and a top-to-bottom transition](screenshots/carousel-settings.png)
 
 **Battery icon settings.** Set a fixed size and tailor the display when the UPS switches to battery or reaches a warning threshold.
 
-![Battery icon settings with a fixed size, separate on-battery and low-battery profiles, and warning thresholds of 20 percent or 5 minutes](screenshots/battery-behavior.png)
+![Battery icon settings with a fixed size of 55 by 20 pixels](screenshots/battery-icon-settings.png)
+
+![Battery profiles for battery operation, low battery, and charging, with thresholds of 20 percent or 5 minutes](screenshots/battery-behavior.png)
 
 </details>
 
