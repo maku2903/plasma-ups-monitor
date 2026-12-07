@@ -110,3 +110,9 @@ Warning	Warnung	Avertissement	Ostrzegawczy	Avviso	Advertencia	警告	警告
 Width (px)	Breite (px)	Largeur (px)	Szerokość (px)	Larghezza (px)	Anchura (px)	幅（px）	宽度（像素）
 Language	Sprache	Langue	Język	Lingua	Idioma	言語	语言
 Follow KDE language	KDE-Sprache verwenden	Utiliser la langue de KDE	Użyj języka KDE	Usa la lingua di KDE	Usar el idioma de KDE	KDEの言語を使用する	使用 KDE 的语言
+UPS connection	USV-Verbindung	Connexion à l’onduleur	Połączenie z UPS-em	Connessione all’UPS	Conexión al SAI	UPSへの接続	UPS 连接
+Status and history	Status und Verlauf	État et historique	Stan i historia	Stato e cronologia	Estado e historial	状態と履歴	状态和历史
+Live readings	Aktuelle Messwerte	Mesures actuelles	Bieżące odczyty	Letture attuali	Lecturas actuales	現在の測定値	实时读数
+Timing and transition	Anzeigedauer und Übergang	Durée et transition	Czas i przejście	Durata e transizione	Tiempo y transición	表示時間と切り替え	时长与过渡
+Icon size	Symbolgröße	Taille de l’icône	Rozmiar ikony	Dimensioni dell’icona	Tamaño del icono	アイコンのサイズ	图标大小
+Behavior by state	Verhalten je nach Status	Comportement selon l’état	Zachowanie według stanu	Comportamento in base allo stato	Comportamiento según el estado	状態に応じた動作	按状态设置行为

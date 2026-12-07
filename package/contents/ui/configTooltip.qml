@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-ColumnLayout {
+SettingsPage {
 
     WidgetLanguage {
         id: labels
@@ -20,67 +20,89 @@ ColumnLayout {
     property alias cfg_showTooltipTestResult: testResultCheckBox.checked
     property alias cfg_showTooltipLastReading: lastReadingCheckBox.checked
 
-    QQC2.CheckBox {
-        id: statusCheckBox
-        text: labels.text("Status")
+    title: labels.text("Tooltip")
+
+    SettingsSection {
+        title: labels.text("Status and history")
+
+        SettingsGrid {
+            QQC2.CheckBox {
+                id: statusCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Status")
+            }
+
+            QQC2.CheckBox {
+                id: alarmCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Alarm details")
+            }
+
+            QQC2.CheckBox {
+                id: powerLossCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Last power loss")
+            }
+
+            QQC2.CheckBox {
+                id: batteryStatusCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Battery health")
+            }
+
+            QQC2.CheckBox {
+                id: testResultCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Last self-test result")
+            }
+
+            QQC2.CheckBox {
+                id: lastReadingCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Time since last successful reading")
+            }
+        }
     }
 
-    QQC2.CheckBox {
-        id: runtimeCheckBox
-        text: labels.text("Estimated runtime")
-    }
+    SettingsSection {
+        title: labels.text("Live readings")
 
-    QQC2.CheckBox {
-        id: powerLossCheckBox
-        text: labels.text("Last power loss")
-    }
+        SettingsGrid {
+            QQC2.CheckBox {
+                id: chargeCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Battery charge (%)")
+            }
 
-    QQC2.CheckBox {
-        id: alarmCheckBox
-        text: labels.text("Alarm details")
-    }
+            QQC2.CheckBox {
+                id: runtimeCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Estimated runtime")
+            }
 
-    QQC2.CheckBox {
-        id: chargeCheckBox
-        text: labels.text("Battery charge (%)")
-    }
+            QQC2.CheckBox {
+                id: powerCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Power (W)")
+            }
 
-    QQC2.CheckBox {
-        id: powerCheckBox
-        text: labels.text("Power (W)")
-    }
+            QQC2.CheckBox {
+                id: loadCheckBox
+                Layout.fillWidth: true
+                text: labels.text("UPS load (%)")
+            }
 
-    QQC2.CheckBox {
-        id: loadCheckBox
-        text: labels.text("UPS load (%)")
-    }
+            QQC2.CheckBox {
+                id: inputVoltageCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Input voltage")
+            }
 
-    QQC2.CheckBox {
-        id: inputVoltageCheckBox
-        text: labels.text("Input voltage")
-    }
-
-    QQC2.CheckBox {
-        id: outputVoltageCheckBox
-        text: labels.text("Output voltage")
-    }
-
-    QQC2.CheckBox {
-        id: batteryStatusCheckBox
-        text: labels.text("Battery health")
-    }
-
-    QQC2.CheckBox {
-        id: testResultCheckBox
-        text: labels.text("Last self-test result")
-    }
-
-    QQC2.CheckBox {
-        id: lastReadingCheckBox
-        text: labels.text("Time since last successful reading")
-    }
-
-    Item {
-        Layout.fillHeight: true
+            QQC2.CheckBox {
+                id: outputVoltageCheckBox
+                Layout.fillWidth: true
+                text: labels.text("Output voltage")
+            }
+        }
     }
 }

@@ -110,6 +110,9 @@ Item {
             settings.cfg_stateChargingPlug = false
             settings.cfg_stateUnavailableAge = true
             settings.cfg_stateNotifyAlarm = true
+            tryVerify(() => settings.contentHeight > settings.height * 2)
+            verify(settings.contentItem.contentHeight > settings.contentItem.height)
+            const expandedHeight = settings.contentHeight
             settings.cfg_stateBehaviorEnabled = false
             compare(settings.cfg_stateOnBatteryColor, 3)
             compare(settings.cfg_stateOnBatteryPulse, false)
@@ -120,8 +123,7 @@ Item {
             compare(settings.cfg_stateChargingPlug, false)
             compare(settings.cfg_stateUnavailableAge, true)
             compare(settings.cfg_stateNotifyAlarm, true)
-            verify(settings.contentHeight > settings.height)
-            verify(settings.contentItem.contentHeight > settings.contentItem.height)
+            tryVerify(() => settings.contentHeight < expandedHeight)
         }
     }
 }
